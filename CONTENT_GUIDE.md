@@ -35,7 +35,7 @@
 - `hero` 显示问候、头像、研究定位、简介、可展开的 How I got here、邮箱与学术链接。Google Scholar、GitHub、LinkedIn 和 CV 均带图标与文字，CV 只设一个入口。办公地址放在页脚。
 - 顶栏放像素猫狗、姓名、导航与外观切换。金毛开场，奶牛猫收尾，五只狗和五只猫每 6 秒交替轮换，点击可暂停和恢复。系统设置减少动态效果时改为手动切换。顺序见 `Layout.tsx` 的 `pets`。
 - 首页标签为 “Li Zhang’s Desk · AI & Law”，`index.html` 和 `Layout.tsx` 同步维护。子页保留姓名和栏目名。标签页固定使用 16 × 16 像素金毛，`public/favicon-golden.svg` 和 `public/favicon.ico`（16、32、48 像素）需同步维护。
-- `bio` 在匹兹堡天际线下、News 前显示 Research。评测和训练方向使用简单的像素放大镜和芯片。两个单行问题先问智能体与人类专业人士之间的差距，再问如何缩小这一差距。窄屏可用 `shortQuestion` 保留原意并缩短文案。每个方向再用一句话概述长期研究目标，具体工作交给论文条目说明。两栏的标题、问题、说明和链接逐行对齐，默认保持相同行数。`visibleLinks` 决定默认显示数量，其他链接通过 More 展开。
+- `bio` 在匹兹堡天际线下、News 前显示 Research。评测和训练方向使用简单的像素放大镜和芯片。两个单行问题使用平行句式，第一句比较智能体和专业人士的表现，第二句追问如何缩小差距。桌面和手机使用相同的简短问句。每个方向再用一句话概述长期研究目标，具体工作交给论文条目说明。两栏的标题、问题、说明和链接逐行对齐，默认保持相同行数。`visibleLinks` 决定默认显示数量，其他链接通过 More 展开。
 - 详细工作职责、完整教育时间线、成绩等放 Experience；不再把整套经历复制到首页。
 - News 记录发生了什么新事件；代表论文记录成果本身。二者可以指向同一论文，但文字应承担不同功能。
 - 奖项栏目汇总荣誉；论文上的获奖标记帮助识别对应成果，可以保留。
@@ -121,7 +121,7 @@ A concise, source-backed abstract of the paper.
 
 ## 排版与交互
 
-- 使用 `academic.css` 控制学术模板。桌面单栏最大宽度 880px。标题与界面用 Atkinson Hyperlegible Next，开场定位、Research 问题和论文概括用 Literata。字体随网站构建。
+- 使用 `academic.css` 控制学术模板。桌面单栏最大宽度 880px。标题、界面和 Research 问句用 Atkinson Hyperlegible Next，开场定位和论文概括用 Literata。Research 问句为 19px，窄屏随可用宽度缩小至最小 16px。字体随网站构建。
 - 论文标题 20px，概括 16.5px。手机端两组研究方向纵向排列，保留图标和文字，避免横向溢出。
 - `content/images/pixel/` 存放像素猫狗、研究图标和匹兹堡像素画。保留最初 E 版 480 × 80 的构图与留白，夜景仅改变原图配色与灯光。昼夜版所有形状、位置和尺寸保持一致，避免增添抢眼的装饰。
 - `content/images/links/` 存放 [Google Scholar 网站图标](https://scholar.google.com/favicon.ico)中的 48px 原图、[GitHub 官方 Invertocat](https://brand.github.com/foundations/logo) 与 [LinkedIn 官方 in 标志](https://brand.linkedin.com/downloads)。使用原比例，深色模式为 GitHub 和 LinkedIn 切换白色版。邮箱和 CV 用 Lucide 的信封和文档图标。

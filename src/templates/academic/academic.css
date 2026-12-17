@@ -156,10 +156,9 @@
 .research-heading { gap: 11px; }
 .research-heading img { width: 38px; height: 38px; image-rendering: pixelated; flex-shrink: 0; }
 .research-heading h3 { font-size: 20px; font-weight: 700; line-height: 1.2; letter-spacing: -.016em; }
-.research-areas h4 { font-size: clamp(14px, 3.85cqi, 18px); font-weight: 550; line-height: 1.45; letter-spacing: -.015em; margin: 10px 0 6px; }
+.research-areas h4 { font-size: clamp(16px, 5.7cqi, 19px); font-weight: 550; line-height: 1.45; letter-spacing: -.015em; margin: 10px 0 6px; }
 .question-short { display: none; }
 @container (width < 366px) {
-  .research-areas h4 { font-size: clamp(14px, 4.95cqi, 18px); }
   .question-full { display: none; }
   .question-short { display: inline; }
 }
