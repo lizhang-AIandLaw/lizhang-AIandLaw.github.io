@@ -36,7 +36,7 @@ export function PublicationEntry({ publication: pub, preview = false }: { public
         {pub.specialBadges?.map(badge => <strong key={badge}> · {badge}</strong>)}
         {pub.summary && <> · {pub.summary}</>}
       </p>}
-      <div id={`details-${pub.id}`} hidden={preview && !expanded}>
+      <div className="paper-details" id={`details-${pub.id}`} hidden={preview && !expanded}>
         <p className="academic-authors" id={`authors-${pub.id}`}>
           {visibleIndices.map((index, position) => <span key={index}>
             {position > 0 && (index > visibleIndices[position - 1] + 1 ? ', …, ' : ', ')}
@@ -46,15 +46,18 @@ export function PublicationEntry({ publication: pub, preview = false }: { public
             aria-expanded={allAuthors} aria-controls={`authors-${pub.id}`}>
             {allAuthors ? t('academic.fewerAuthors') : t('academic.allAuthors', { count: pub.authors.length })}
           </button></>}
+          {pub.isCoFirst && <span className="academic-contribution">{t('about.equalContribution')}</span>}
         </p>
-        {!preview && <p className="academic-paper-venue"><em>{venue}</em></p>}
-        {Boolean((!preview && pub.specialBadges?.length) || pub.isCoFirst) && <p className="academic-paper-honors">
-          {!preview && pub.specialBadges?.map(badge => <span key={badge}>{badge}</span>)}
-          {pub.isCoFirst && <span>{t('about.equalContribution')}</span>}
-        </p>}
-        <div className="academic-paper-actions">
-          {!preview && pub.abstract && <button aria-expanded={expanded} aria-controls={`abstract-${pub.id}`} onClick={() => setExpanded(!expanded)}>{t('about.abstract')}</button>}
-          {links.map(({ key, label }) => pub.links[key] && <a key={key} href={assetUrl(pub.links[key]!)} target="_blank" rel="noreferrer">{label}</a>)}
+        <div className="academic-paper-meta">
+          {!preview && <p className="academic-paper-venue">{venue}
+            {pub.specialBadges?.map(badge => <strong key={badge}> · {badge}</strong>)}
+          </p>}
+          <div className="academic-paper-actions">
+            {!preview && pub.abstract && <button type="button" aria-expanded={expanded} aria-controls={`abstract-${pub.id}`} onClick={() => setExpanded(!expanded)}>
+              {t('about.abstract')} <span aria-hidden="true">{expanded ? '−' : '+'}</span>
+            </button>}
+            {links.map(({ key, label }) => pub.links[key] && <a key={key} href={assetUrl(pub.links[key]!)} target="_blank" rel="noreferrer">{label} <span aria-hidden="true">↗</span></a>)}
+          </div>
         </div>
         {pub.abstract && <div className="academic-abstract" id={`abstract-${pub.id}`} hidden={!expanded}>
           <p>{pub.abstract}</p>
