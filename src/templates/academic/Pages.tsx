@@ -14,8 +14,6 @@ function HomeSection({ name }: { name: SlotName }) {
 
 export function Home() {
   const { siteConfig } = useLocalizedData()
-  const { hash, search } = useLocation()
-  if (hash === '#service') return <Navigate replace to={{ pathname: '/experience', search, hash }} />
   const sections = siteConfig.sections ?? DEFAULT_SECTIONS
   return <>{sections.filter(name => name !== 'footer' && name !== 'navbar')
     .filter(name => DEFAULT_SECTIONS.includes(name as SlotName))
@@ -48,7 +46,8 @@ function TimelineHeading({ title, period, organization, url, illustration, locat
 export function Experience() {
   const { t, i18n } = useTranslation()
   const { experience, experienceTimeline } = useLocalizedData()
-  const Service = useSlot('service')
+  const { hash, search } = useLocation()
+  if (hash === '#service') return <Navigate replace to={{ pathname: '/', search, hash }} />
   const date = (value: string) => new Intl.DateTimeFormat(i18n.language === 'zh' ? 'zh-CN' : 'en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(value))
   return <>
     <div className="academic-page-heading"><h2>{t('nav.experience')}</h2></div>
@@ -69,7 +68,6 @@ export function Experience() {
         </details>}
       </article>)}</div>
     </Section>
-    <Service />
   </>
 }
 

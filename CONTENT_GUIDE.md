@@ -32,7 +32,7 @@
 
 顶栏导航顺序为 **Home → Experience → Publications**，在 `src/site.config.ts` 的 `navItems` 中维护。
 
-首页顺序为 **About → Research → News → Selected Publications → Awards & Honors**。
+首页顺序为 **About → Research → News → Selected Publications → Awards & Honors → Service**。
 
 - `hero` 显示问候、头像、研究定位、简介、可展开的 How I got here、邮箱与学术链接。Google Scholar、GitHub、LinkedIn 和 CV 均带图标与文字，CV 只设一个入口。办公地址放在页脚。
 - 顶栏放像素猫狗、姓名、导航与外观切换。金毛开场，奶牛猫收尾，五只狗和五只猫每 6 秒交替轮换，点击可暂停和恢复。系统设置减少动态效果时改为手动切换。顺序见 `Layout.tsx` 的 `pets`。
@@ -41,6 +41,8 @@
 - 详细工作职责、完整教育时间线、成绩等放 Experience；不再把整套经历复制到首页。
 - News 记录发生了什么新事件；代表论文记录成果本身。二者可以指向同一论文，但文字应承担不同功能。
 - 奖项栏目汇总荣誉；论文上的获奖标记帮助识别对应成果，可以保留。
+- Service 只在首页末尾、页脚前显示。旧链接 `/experience#service` 跳转到 `/#service`。
+- Service 保留会议与工作坊、期刊两组完整名称。分组标题只用文字，桌面两栏逐行对齐，手机分组纵排。使用小色块和留白区分条目，不加横线。工作坊用 `名称 @ 主会` 标明所属会议。
 - 联系方式集中在侧栏；不再增加重复的 Contact 区块。
 
 ## About 写作
@@ -113,8 +115,7 @@ A concise, source-backed abstract of the paper.
 
 ### Experience
 
-- 页面顺序为 **Education → Research & Professional Experience → Service**。Service 只在经历页显示，旧链接 `/#service` 跳转到 `/experience#service`。
-- Service 保留会议与工作坊、期刊两组完整名称。分组标题只用文字，桌面两栏逐行对齐，手机分组纵排。使用小色块和留白区分条目，不加横线。工作坊用 `名称 @ 主会` 标明所属会议。
+- 页面顺序为 **Education → Research & Professional Experience**。
 - 学历放 `education.courses`；工作或研究职位放 `timeline`。
 - Education 和下方经历共用时间线样式。每所学校用 `illustration` 指定像素图标，`institutionUrl` 指向学校官网。日期统一为 `Aug 2024 — Apr 2028` 这样的月年区间。
 - `start`／`end` 使用 ISO 日期；未结束的职位省略 `end`，按事实设置 `isCurrent`。

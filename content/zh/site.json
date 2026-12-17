@@ -5,7 +5,7 @@
   "components": {},
   "sections": [
     "hero", "bio", "newsDisplay", "selectedPublications",
-    "skills", "accomplishments", "footer"
+    "skills", "accomplishments", "service", "footer"
   ],
 
   "name": {
