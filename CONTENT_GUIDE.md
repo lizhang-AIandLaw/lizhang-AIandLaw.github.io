@@ -114,6 +114,7 @@ A concise, source-backed abstract of the paper.
 - 学历放 `education.courses`；工作或研究职位放 `timeline`。
 - `start`／`end` 使用 ISO 日期；未结束的职位省略 `end`，按事实设置 `isCurrent`。
 - 机构、职位和日期仅在标题区出现一次；`summary` 概括职责，`highlights` 提供新增细节。
+- Research & Professional Experience 按开始时间倒序排列。每段经历用 `illustration` 指定小像素图标，`companyUrl` 指向机构官网。默认展示概述，点击 Details 展开职责。
 - 不添加 “building a strong foundation”“broadening exposure” 等没有具体信息的句子。
 - 已结束的经历用过去时；不要把经历中的具体事实随意迁移到简介。
 - 不在经历、项目或文章卡片底部重复显示用圆点连接的关键词串。
@@ -123,6 +124,7 @@ A concise, source-backed abstract of the paper.
 
 - 使用 `academic.css` 控制学术模板。桌面单栏最大宽度 880px。标题、界面和 Research 问句用 Atkinson Hyperlegible Next，开场定位和论文概括用 Literata。Research 问句为 19px，窄屏随可用宽度缩小至最小 16px。字体随网站构建。
 - 论文标题 20px，概括 16.5px。手机端两组研究方向纵向排列，保留图标和文字，避免横向溢出。
+- 展开与收起提示（如 Show recent updates、More、Details）统一用 Atkinson Hyperlegible Next，字号 16px，字重 550。同一行的操作链接使用相同排版。
 - `content/images/pixel/` 存放像素猫狗、研究图标和匹兹堡像素画。保留最初 E 版 480 × 80 的构图与留白，夜景仅改变原图配色与灯光。昼夜版所有形状、位置和尺寸保持一致，避免增添抢眼的装饰。
 - `content/images/links/` 存放 [Google Scholar 网站图标](https://scholar.google.com/favicon.ico)中的 48px 原图、[GitHub 官方 Invertocat](https://brand.github.com/foundations/logo) 与 [LinkedIn 官方 in 标志](https://brand.linkedin.com/downloads)。使用原比例，深色模式为 GitHub 和 LinkedIn 切换白色版。邮箱和 CV 用 Lucide 的信封和文档图标。
 - 模式切换放顶栏，保留明亮、深色、跟随系统三种模式及原有持久化行为。

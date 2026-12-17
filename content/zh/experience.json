@@ -28,6 +28,7 @@
     {
       "title": "Applied Research Intern",
       "company": "Thomson Reuters Labs",
+      "illustration": "/images/pixel/laptop.svg",
       "companyUrl": "https://www.thomsonreuters.com/",
       "location": "Eagan, MN",
       "start": "2026-05-01",
@@ -43,7 +44,9 @@
     },
     {
       "title": "Legal Intern, Capital Market",
-      "company": "Zhonglun Law Firm",
+      "company": "Zhong Lun Law Firm",
+      "companyUrl": "https://en.zhonglun.com/",
+      "illustration": "/images/pixel/scales.svg",
       "location": "Beijing, China",
       "start": "2022-01-01",
       "end": "2022-05-31",
@@ -59,6 +62,8 @@
     {
       "title": "Legal Intern, Private Equity",
       "company": "King & Wood Mallesons",
+      "companyUrl": "https://www.kingandwood.com/cn/en/home.html",
+      "illustration": "/images/pixel/briefcase.svg",
       "location": "Beijing, China",
       "start": "2020-11-01",
       "end": "2021-03-31",
@@ -74,6 +79,7 @@
     {
       "title": "Legal Counselor",
       "company": "The Export-Import Bank of China",
+      "illustration": "/images/pixel/bank.svg",
       "companyUrl": "https://www.eximbank.gov.cn/",
       "location": "Nanjing, China",
       "start": "2022-06-01",
@@ -90,6 +96,7 @@
     {
       "title": "Ph.D. Student in Intelligent Systems",
       "company": "University of Pittsburgh",
+      "illustration": "/images/pixel/cap.svg",
       "companyUrl": "https://www.sci.pitt.edu/",
       "location": "Pittsburgh, PA",
       "start": "2024-08-01",

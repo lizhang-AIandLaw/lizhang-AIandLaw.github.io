@@ -31,12 +31,21 @@ export function Experience() {
       </li>)}</ul>
     </Section>
     <Section id="positions" title={t('academic.positions')}>
-      <div className="academic-positions">{[...experienceTimeline].sort((a, b) => b.start.localeCompare(a.start)).map((item, index) => <article key={index}>
-        <p className="academic-date">{date(item.start)} — {item.end ? date(item.end) : t('experience.present')}</p>
-        <h3>{item.title}</h3>
-        <p className="academic-position-org">{item.companyUrl ? <a href={assetUrl(item.companyUrl)} target="_blank" rel="noreferrer">{item.company}</a> : item.company}{item.location ? ` · ${item.location}` : ''}</p>
+      <div className="position-timeline">{[...experienceTimeline].sort((a, b) => b.start.localeCompare(a.start)).map(item => <article key={`${item.company}-${item.start}`}>
+        {item.illustration && <img src={assetUrl(item.illustration)} width="36" height="36" alt="" />}
+        <div className="position-heading">
+          <h3>{item.title}</h3>
+          <p className="academic-date">{date(item.start)} — {item.end ? date(item.end) : t('experience.present')}</p>
+        </div>
+        <p className="academic-position-org">
+          {item.companyUrl ? <a href={assetUrl(item.companyUrl)} target="_blank" rel="noreferrer">{item.company}<span aria-hidden="true"> ↗</span></a> : item.company}
+          {item.location && <span>{item.location}</span>}
+        </p>
         <p>{item.summary}</p>
-        <ul>{item.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}</ul>
+        {item.highlights.length > 0 && <details>
+          <summary>{t('projects.details')}</summary>
+          <ul>{item.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}</ul>
+        </details>}
       </article>)}</div>
     </Section>
   </>

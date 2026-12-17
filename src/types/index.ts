@@ -71,6 +71,7 @@ export interface ExperienceEntry {
   title: string
   company: string
   companyUrl?: string
+  illustration?: string
   location?: string
   start: string
   end?: string
