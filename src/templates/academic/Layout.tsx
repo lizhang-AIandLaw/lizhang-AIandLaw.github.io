@@ -67,7 +67,7 @@ const pets = [
   ['corgi', 'Corgi'],
   ['tuxedo', 'Tuxedo Cat'],
   ['beagle', 'Beagle'],
-  ['poodle', 'Poodle'],
+  ['cow-cat', 'Cow Cat'],
 ]
 
 function PixelPet() {
