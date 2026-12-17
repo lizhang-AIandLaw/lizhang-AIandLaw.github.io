@@ -66,7 +66,7 @@
 - `status`：`accepted`、`published`、`preprint`。仅依据用户提供或已核实的来源更新。
 - `venue` 保留真实类别，例如 Main／Findings／Workshop，不能因精简而丢失。
 - 已确认 PLawBench 为 `ACL 2026 Main`，论文条目与 News 使用一致的类别。
-- 会议与年份每篇只显示一次，首页在研究问题前，完整列表在作者下方。模板仅在 `venue` 未含年份时补上年份。
+- 会议与年份每篇只显示一次，首页在研究问题前，完整列表在作者下方。会议名与年份之间只用空格，不加逗号，例如 `CS&Law 2026`、`JURIX 2025`。模板仅在 `venue` 未含年份时补上年份。
 - 始终保存完整作者列表和顺序。网页可以折叠长作者列表，不可从源数据删除作者。
 - 本人姓名由 `site.json` 的 `name.authorVariants` 自动识别并突出显示。
 - `isFirstAuthor`、`isCoFirst` 等是论文事实元数据；即使不显示标签也应保留。

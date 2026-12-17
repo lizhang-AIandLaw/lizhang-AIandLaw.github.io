@@ -21,7 +21,7 @@ export function PublicationEntry({ publication: pub, preview = false }: { public
     { key: 'projectPage', label: t('about.project') }, { key: 'demo', label: t('about.demo') },
   ]
   const mainLink = pub.links.paper || pub.links.arxiv || pub.links.projectPage
-  const venue = <>{pub.venue}{String(pub.venue).includes(String(pub.year)) ? '' : `, ${pub.year}`}</>
+  const venue = <>{pub.venue}{String(pub.venue).includes(String(pub.year)) ? '' : ` ${pub.year}`}</>
   return <article className="academic-paper">
     <div className="academic-paper-body">
       <div className="paper-heading">
