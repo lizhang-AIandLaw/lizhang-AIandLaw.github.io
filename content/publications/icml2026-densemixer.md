@@ -14,6 +14,7 @@ authors:
   - Jianfeng Gao
   - Jingbo Shang
 venue: EMNLP 2026 Main
+summary: "How can a model learn to choose the right experts for each token?"
 venueType: conference
 year: 2026
 sortOrder: 2

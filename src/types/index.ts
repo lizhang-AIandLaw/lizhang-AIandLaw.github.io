@@ -92,6 +92,14 @@ export interface JourneyPhase {
 export interface About {
   journey: string
   journeyHtml?: string
+  researchAreas?: {
+    title: string
+    illustration: string
+    visibleLinks: number
+    question: string
+    description: string
+    links: { label: string; url: string }[]
+  }[]
   journeyPhases?: JourneyPhase[]
   mentorship?: {
     heading: string
@@ -145,6 +153,7 @@ export interface Publication {
   sortOrder?: number
   status: 'accepted' | 'published' | 'preprint'
   abstract?: string
+  summary?: string
   keywords?: string[]
   links: {
     paper?: string

@@ -21,6 +21,7 @@ authors:
   - Hu Wei
   - Lin Qu
 venue: EMNLP 2026 Main
+summary: "When a client leaves out a crucial fact, does the model know what to ask next?"
 venueType: conference
 year: 2026
 month: August

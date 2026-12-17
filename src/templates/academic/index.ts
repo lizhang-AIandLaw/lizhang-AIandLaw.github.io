@@ -10,7 +10,7 @@ import GuideDocs from '@/components/GuideDocs'
 const academicTemplate: TemplateConfig = {
   id: 'academic',
   name: 'Academic Light',
-  description: 'A spacious two-column academic homepage with compact bibliography entries',
+  description: 'An academic homepage with pixel illustrations and concise publication summaries',
   theme: extendTheme({
     config: { initialColorMode: 'light', useSystemColorMode: false },
     fonts: {

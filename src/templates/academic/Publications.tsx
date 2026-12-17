@@ -6,7 +6,7 @@ import type { Publication } from '@/types'
 import { assetUrl, shortVenue } from './utils'
 import { Section } from './Sections'
 
-export function PublicationEntry({ publication: pub }: { publication: Publication }) {
+export function PublicationEntry({ publication: pub, preview = false }: { publication: Publication; preview?: boolean }) {
   const { t } = useTranslation()
   const { siteConfig } = useLocalizedData()
   const [expanded, setExpanded] = useState(false)
@@ -21,38 +21,46 @@ export function PublicationEntry({ publication: pub }: { publication: Publicatio
     { key: 'projectPage', label: t('about.project') }, { key: 'demo', label: t('about.demo') },
   ]
   const mainLink = pub.links.paper || pub.links.arxiv || pub.links.projectPage
-  return <article className={`academic-paper${pub.featuredImage ? ' academic-paper-with-image' : ''}`}>
-    {pub.featuredImage && <div className="academic-paper-label">
-      <a href={assetUrl(pub.featuredImage)} target="_blank" rel="noreferrer">
-        <img src={assetUrl(pub.featuredImage)} alt={pub.title} loading="lazy" />
-      </a>
-    </div>}
+  const venue = <>{pub.venue}{String(pub.venue).includes(String(pub.year)) ? '' : `, ${pub.year}`}</>
+  return <article className="academic-paper">
     <div className="academic-paper-body">
-      <h3>{mainLink ? <a href={assetUrl(mainLink)} target="_blank" rel="noreferrer">{pub.title}</a> : pub.title}</h3>
-      <p className="academic-authors" id={`authors-${pub.id}`}>
-        {visibleIndices.map((index, position) => <span key={index}>
-          {position > 0 && (index > visibleIndices[position - 1] + 1 ? ', …, ' : ', ')}
-          {isOwner(pub.authors[index]) ? <strong>{pub.authors[index]}</strong> : pub.authors[index]}
-        </span>)}
-        {manyAuthors && <> <button className="academic-inline-button" onClick={() => setAllAuthors(!allAuthors)}
-          aria-expanded={allAuthors} aria-controls={`authors-${pub.id}`}>
-          {allAuthors ? t('academic.fewerAuthors') : t('academic.allAuthors', { count: pub.authors.length })}
-        </button></>}
-      </p>
-      <p className="academic-paper-venue"><em>{pub.venue}{String(pub.venue).includes(String(pub.year)) ? '' : `, ${pub.year}`}</em>
-      </p>
-      {Boolean(pub.specialBadges?.length || pub.isCoFirst) && <p className="academic-paper-honors">
-        {pub.specialBadges?.map(badge => <span key={badge}>{badge}</span>)}
-        {pub.isCoFirst && <span>{t('about.equalContribution')}</span>}
-      </p>}
-      <div className="academic-paper-actions">
-        {pub.abstract && <button aria-expanded={expanded} aria-controls={`abstract-${pub.id}`} onClick={() => setExpanded(!expanded)}>{t('about.abstract')}</button>}
-        {links.map(({ key, label }) => pub.links[key] && <a key={key} href={assetUrl(pub.links[key]!)} target="_blank" rel="noreferrer">{label}</a>)}
+      <div className="paper-heading">
+        <h3>{mainLink ? <a href={assetUrl(mainLink)} target="_blank" rel="noreferrer">{pub.title}</a> : pub.title}</h3>
+        {preview && <button type="button" aria-label={`Authors, abstract and links for ${pub.title}`}
+          title="Authors, abstract and links" aria-controls={`details-${pub.id}`} aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+          {expanded ? '−' : '+'}
+        </button>}
       </div>
-      {pub.abstract && <div className="academic-abstract" id={`abstract-${pub.id}`} hidden={!expanded}>
-        <p>{pub.abstract}</p>
-        {pub.keywords?.length ? <p className="academic-keywords">{pub.keywords.join(' · ')}</p> : null}
-      </div>}
+      {preview && <p className="paper-overview">
+        <span>{venue}</span>{pub.isCoFirst && <strong> · Co-first author</strong>}
+        {pub.specialBadges?.map(badge => <strong key={badge}> · {badge}</strong>)}
+        {pub.summary && <> · {pub.summary}</>}
+      </p>}
+      <div id={`details-${pub.id}`} hidden={preview && !expanded}>
+        <p className="academic-authors" id={`authors-${pub.id}`}>
+          {visibleIndices.map((index, position) => <span key={index}>
+            {position > 0 && (index > visibleIndices[position - 1] + 1 ? ', …, ' : ', ')}
+            {isOwner(pub.authors[index]) ? <strong>{pub.authors[index]}</strong> : pub.authors[index]}
+          </span>)}
+          {manyAuthors && <> <button className="academic-inline-button" onClick={() => setAllAuthors(!allAuthors)}
+            aria-expanded={allAuthors} aria-controls={`authors-${pub.id}`}>
+            {allAuthors ? t('academic.fewerAuthors') : t('academic.allAuthors', { count: pub.authors.length })}
+          </button></>}
+        </p>
+        {!preview && <p className="academic-paper-venue"><em>{venue}</em></p>}
+        {Boolean((!preview && pub.specialBadges?.length) || pub.isCoFirst) && <p className="academic-paper-honors">
+          {!preview && pub.specialBadges?.map(badge => <span key={badge}>{badge}</span>)}
+          {pub.isCoFirst && <span>{t('about.equalContribution')}</span>}
+        </p>}
+        <div className="academic-paper-actions">
+          {!preview && pub.abstract && <button aria-expanded={expanded} aria-controls={`abstract-${pub.id}`} onClick={() => setExpanded(!expanded)}>{t('about.abstract')}</button>}
+          {links.map(({ key, label }) => pub.links[key] && <a key={key} href={assetUrl(pub.links[key]!)} target="_blank" rel="noreferrer">{label}</a>)}
+        </div>
+        {pub.abstract && <div className="academic-abstract" id={`abstract-${pub.id}`} hidden={!expanded}>
+          <p>{pub.abstract}</p>
+          {pub.keywords?.length ? <p className="academic-keywords">{pub.keywords.join(' · ')}</p> : null}
+        </div>}
+      </div>
     </div>
   </article>
 }
@@ -65,8 +73,10 @@ export function SelectedPublications() {
     return pub ? [pub] : []
   })
   if (!siteConfig.features.publications || !selected.length) return null
-  return <Section id="selected-publications" title={t('about.selectedPublications')} action={<Link to="/publications">{t('academic.viewAll')} <span aria-hidden="true">↗</span></Link>}>
-    <div className="academic-papers">{selected.map(pub => <PublicationEntry key={pub.id} publication={pub} />)}</div>
+  return <Section id="selected-publications" title={t('about.selectedPublications')} action={
+    <Link to="/publications">{t('academic.viewAll')} →</Link>
+  }>
+    <div className="academic-papers">{selected.map(pub => <PublicationEntry key={pub.id} publication={pub} preview />)}</div>
   </Section>
 }
 

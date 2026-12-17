@@ -20,6 +20,7 @@ authors:
   - Que Shen
   - Lin Qu
 venue: ICLR 2027
+summary: "Can an AI agent produce an IPO due diligence report a lawyer could sign?"
 venueType: conference
 year: 2027
 status: accepted

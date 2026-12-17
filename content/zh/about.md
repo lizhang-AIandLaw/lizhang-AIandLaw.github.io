@@ -43,13 +43,38 @@ version:
         - Personal bio and journey timeline
         - Research publications section
         - News and updates
+researchAreas:
+  - title: "Evaluation & Benchmarks"
+    illustration: "/images/pixel/eval.svg"
+    visibleLinks: 3
+    question: "What do agents overlook?"
+    description: "I design benchmarks to test whether AI agents meet the standards of professional practice."
+    links:
+      - { label: "ALawBench", url: "https://openreview.net/forum?id=vERdfOuxF3" }
+      - { label: "DLawBench", url: "https://arxiv.org/abs/2606.13931" }
+      - { label: "PLawBench", url: "https://arxiv.org/abs/2601.16669" }
+      - { label: "Precedent Overruling", url: "https://arxiv.org/abs/2510.20941" }
+      - { label: "Hierarchical Legal Reasoning", url: "https://thinking-longer-thinking-smarter.vercel.app/" }
+      - { label: "Faithfulness & Abstention", url: "https://arxiv.org/abs/2506.00694" }
+  - title: "Training & Optimization"
+    illustration: "/images/pixel/train.svg"
+    visibleLinks: 2
+    question: "How do agents learn to adapt?"
+    description: "I study how to train agents to recognize mistakes and apply what they learn to new tasks."
+    links:
+      - { label: "DenseMixer", url: "https://fengyao.notion.site/moe-posttraining" }
+      - { label: "Tool-Integrated RL Verification", url: "https://arxiv.org/abs/2601.20221" }
+      - { label: "Reflective Multi-Agent Argumentation", url: "https://arxiv.org/abs/2506.02992" }
+      - { label: "Retrieval-Based Annotation", url: "https://arxiv.org/abs/2605.16767" }
 ---
+
+I build **AI agents** for legal and other professional work.
 
 I am a Ph.D. student in Intelligent Systems at the [University of Pittsburgh](https://www.pitt.edu/), advised by [Prof. Kevin Ashley](https://www.law.pitt.edu/people/kevin-d-ashley). In Summer 2026, I interned at Thomson Reuters Labs on legal agents.
 
-I hold a Master of Law from [Tsinghua University](https://www.tsinghua.edu.cn/en/index.htm) and a Bachelor of Electrical Engineering from [China University of Mining and Technology](https://global.cumt.edu.cn/), with study abroad at the [Australian National University](https://www.anu.edu.au/).
+<details>
+<summary>How I got here</summary>
 
-My research focuses on **legal intelligence**: LLM agents for real-world, high-stakes legal work.
+I hold a Master of Law from [Tsinghua University](https://www.tsinghua.edu.cn/en/index.htm) and a Bachelor of Electrical Engineering from [China University of Mining and Technology](https://global.cumt.edu.cn/), with study abroad at the [Australian National University](https://www.anu.edu.au/). Before starting my Ph.D., I worked on IPO due diligence and cross-border financing.
 
-1. **Evaluation & Benchmarks.** Benchmarks built from real legal tasks that hold agents to professional standards, covering IPO due diligence ([ALawBench](https://openreview.net/forum?id=vERdfOuxF3)), consultation ([DLawBench](https://arxiv.org/abs/2606.13931)), legal practice ([PLawBench](https://arxiv.org/abs/2601.16669)), precedent reasoning ([Precedent Overruling](https://arxiv.org/abs/2510.20941)), rule application ([Hierarchical Legal Reasoning](https://thinking-longer-thinking-smarter.vercel.app/)), and faithfulness ([Faithfulness & Abstention](https://arxiv.org/abs/2506.00694)).
-2. **Training & Optimization.** At the model level, post-training for MoE ([DenseMixer](https://fengyao.notion.site/moe-posttraining)) and reinforcement learning for verification ([Tool-Integrated RL Verification](https://arxiv.org/abs/2601.20221)). At the system level, multi-agent ([Reflective Multi-Agent Argumentation](https://arxiv.org/abs/2506.02992)) and retrieval-augmented ([Retrieval-Based Annotation](https://arxiv.org/abs/2605.16767)) methods.
+</details>

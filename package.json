@@ -18,6 +18,8 @@
     "@chakra-ui/react": "^2.8.2",
     "@emotion/react": "^11.11.3",
     "@emotion/styled": "^11.11.0",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource-variable/literata": "^5.3.1",
     "@types/node": "^22.13.10",
     "framer-motion": "^11.0.6",
     "gray-matter": "^4.0.3",

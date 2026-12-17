@@ -14,7 +14,7 @@ function HomeSection({ name }: { name: SlotName }) {
 export function Home() {
   const { siteConfig } = useLocalizedData()
   const sections = siteConfig.sections ?? DEFAULT_SECTIONS
-  return <>{sections.filter(name => name !== 'hero' && name !== 'footer' && name !== 'navbar')
+  return <>{sections.filter(name => name !== 'footer' && name !== 'navbar')
     .filter(name => DEFAULT_SECTIONS.includes(name as SlotName))
     .map(name => <HomeSection key={name} name={name as SlotName} />)}</>
 }

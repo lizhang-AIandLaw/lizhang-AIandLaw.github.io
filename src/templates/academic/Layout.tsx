@@ -1,7 +1,8 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { FaEnvelope, FaMapMarkerAlt, FaSun, FaMoon, FaDesktop } from 'react-icons/fa'
+import { FaSun, FaMoon, FaDesktop } from 'react-icons/fa'
+import { LuMail, LuFileText } from 'react-icons/lu'
 import { useLocalizedData } from '@/hooks/useLocalizedData'
 import { navItems } from '@/site.config'
 import { useSlot } from '../context'
@@ -10,43 +11,84 @@ import type { HeroSlotProps } from '../slots'
 import type { LayoutProps } from '../types'
 import DynamicIcon from '@/components/DynamicIcon'
 import { assetUrl } from './utils'
+import '@fontsource-variable/atkinson-hyperlegible-next'
+import '@fontsource-variable/literata'
 import './academic.css'
 
 type Appearance = 'light' | 'dark' | 'system'
 const AppearanceContext = createContext<{ appearance: Appearance; setAppearance: (value: Appearance) => void }>({ appearance: 'light', setAppearance: () => {} })
 
+const profileMarks: Record<string, { light: string; dark?: string }> = {
+  googleScholar: { light: 'scholar.png' },
+  github: { light: 'github.svg', dark: 'github-white.svg' },
+  linkedin: { light: 'linkedin.png', dark: 'linkedin-white.png' },
+}
+
 export function Profile({ avatar }: HeroSlotProps) {
-  const { siteConfig, experience, experienceTimeline } = useLocalizedData()
-  const education = experience.education.courses[0]
-  const currentResearch = experienceTimeline.find(item => item.isCurrent && item.category === 'research')
-  const address = siteConfig.contact.address || siteConfig.contact.location
-  const addressBreak = siteConfig.contact.address ? address.indexOf(',') : -1
-  return (
+  const { siteConfig, about } = useLocalizedData()
+  const { appearance } = useContext(AppearanceContext)
+  const darkMedia = appearance === 'system' ? '(prefers-color-scheme: dark)' : appearance === 'dark' ? 'all' : 'not all'
+  return <section id="about" aria-labelledby="profile-title">
     <div className="academic-profile">
-      <img className="academic-avatar" src={assetUrl(avatar.startsWith('/') || /^https?:/.test(avatar) ? avatar : `images/${avatar}`)} alt={siteConfig.name.display} width="168" height="168" />
-      <h1>{siteConfig.name.display}</h1>
-      {education && <div className="academic-affiliation">
-        <p>{currentResearch?.title ?? education.course}</p>
-        <p className="academic-institution">{education.institution}</p>
-      </div>}
+      <h1 id="profile-title">Hi, I’m {siteConfig.name.display}.</h1>
+      <img className="academic-avatar" src={assetUrl(avatar.startsWith('/') || /^https?:/.test(avatar) ? avatar : `images/${avatar}`)} alt={siteConfig.name.display} width="160" height="160" />
+      <div className="profile-intro" dangerouslySetInnerHTML={{ __html: about.journeyHtml ?? '' }} />
       <div className="academic-profile-links">
-        {address && <span className="academic-profile-address"><FaMapMarkerAlt aria-hidden="true" /><span className="academic-address-text">{addressBreak >= 0 ? <>{address.slice(0, addressBreak)}<br />{address.slice(addressBreak + 1).trim()}</> : address}</span></span>}
-        {siteConfig.contact.email && <a href={`mailto:${siteConfig.contact.email}`}><FaEnvelope aria-hidden="true" />{siteConfig.contact.email}</a>}
+        {siteConfig.contact.email && <a href={`mailto:${siteConfig.contact.email}`}><LuMail aria-hidden="true" />{siteConfig.contact.email}</a>}
         {siteConfig.heroSocialIcons.map(item => {
           const href = (siteConfig.social as Record<string, string>)[item.platform]
-          return href ? <a key={item.platform} href={assetUrl(href)} target="_blank" rel="noreferrer">
-            <DynamicIcon name={item.icon} boxSize="15px" aria-hidden="true" />{item.label}
+          const mark = profileMarks[item.platform]
+          return href ? <a key={item.platform} data-platform={item.platform} href={assetUrl(href)} target="_blank" rel="noreferrer">
+            {mark ? <picture>
+              {mark.dark && <source media={darkMedia} srcSet={assetUrl(`images/links/${mark.dark}`)} />}
+              <img src={assetUrl(`images/links/${mark.light}`)} alt="" />
+            </picture> : <DynamicIcon name={item.icon} aria-hidden="true" />}
+            {item.label}
           </a> : null
         })}
+        {siteConfig.social.cv && <a className="academic-cv" aria-label="CV (PDF)" href={assetUrl(siteConfig.social.cv)} target="_blank" rel="noreferrer"><LuFileText aria-hidden="true" />CV</a>}
       </div>
-      {siteConfig.social.cv && <a className="academic-cv" href={assetUrl(siteConfig.social.cv)} target="_blank" rel="noreferrer">Curriculum vitae <span aria-hidden="true">↗</span></a>}
     </div>
-  )
+    <picture>
+      <source media={darkMedia} srcSet={assetUrl('images/pixel/pittsburgh-dark.svg')} />
+      <img className="pittsburgh" alt="Pixel art of Pittsburgh’s golden bridge, riverboat and Cathedral of Learning" width="480" height="80" src={assetUrl('images/pixel/pittsburgh-light.svg')} />
+    </picture>
+  </section>
+}
+
+const dogs = [
+  ['golden', 'Golden Retriever'],
+  ['collie', 'Border Collie'],
+  ['husky', 'Husky'],
+]
+
+function PixelDog() {
+  const [index, setIndex] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const update = () => setReduced(media.matches)
+    media.addEventListener('change', update)
+    return () => media.removeEventListener('change', update)
+  }, [])
+  useEffect(() => {
+    if (paused || reduced) return
+    const timer = window.setInterval(() => setIndex(i => (i + 1) % dogs.length), 6000)
+    return () => window.clearInterval(timer)
+  }, [paused, reduced])
+  const action = reduced ? 'Next dog' : paused ? 'Resume rotation' : 'Pause rotation'
+  return <button type="button" className="pixel-dog" title={action} aria-label={`${dogs[index][1]} · ${action}`}
+    onClick={() => reduced ? setIndex((index + 1) % dogs.length) : setPaused(!paused)}>
+    {dogs.map(([file], i) => <img key={file} src={assetUrl(`images/pixel/${file}.svg`)} alt="" hidden={index !== i} width="40" height="37" />)}
+  </button>
 }
 
 export function Navigation() {
   const { t } = useTranslation()
+  const { siteConfig } = useLocalizedData()
   return <header className="academic-header">
+    <div className="academic-brand"><PixelDog /><NavLink to="/">{siteConfig.name.display}</NavLink></div>
     <nav aria-label={t('nav.navigation')}>
       {navItems.map(item => <NavLink key={item.path} to={item.path} end={item.path === '/'}>{t(item.labelKey)}</NavLink>)}
     </nav>
@@ -65,18 +107,16 @@ function AppearanceSwitch() {
 
 export function Footer() {
   const { siteConfig } = useLocalizedData()
-  return <footer className="academic-footer"><span>© {new Date().getFullYear()} {siteConfig.name.display}</span></footer>
+  return <footer className="academic-footer"><span>© {new Date().getFullYear()} {siteConfig.name.display}</span><span>{siteConfig.contact.address}</span><a href="#main-content">Back to top ↑</a></footer>
 }
 
 export default function Layout({ children }: LayoutProps) {
   const { pathname } = useLocation()
   const { i18n, t } = useTranslation()
-  const { siteConfig, research, experience, institutionLogos } = useLocalizedData()
+  const { siteConfig } = useLocalizedData()
   const Navbar = useSlot('navbar')
-  const Hero = useSlot('hero')
   const PageFooter = useSlot('footer')
   const sections: readonly string[] = siteConfig.sections ?? DEFAULT_SECTIONS
-  const showProfile = sections.includes('hero')
   useEffect(() => { void i18n.changeLanguage('en') }, [i18n])
   const [appearance, setAppearance] = useState<Appearance>(() => {
     try {
@@ -107,13 +147,7 @@ export default function Layout({ children }: LayoutProps) {
     <a className="academic-skip" href="#main-content">{t('academic.skipToContent')}</a>
     <div className="academic-shell">
       <Navbar />
-      <div className={`academic-columns${showProfile ? '' : ' academic-no-profile'}`}>
-        {showProfile && <aside className="academic-sidebar" aria-label={siteConfig.name.display}>
-          <Hero title={siteConfig.title} avatar={siteConfig.avatar} research={research.currentResearch}
-            researchLogos={institutionLogos} education={experience.education.courses} educationLogos={institutionLogos} />
-        </aside>}
-        <main id="main-content" tabIndex={-1}><div className="academic-page" key={pathname}>{children}</div></main>
-      </div>
+      <main id="main-content" tabIndex={-1}><div className="academic-page" key={pathname}>{children}</div></main>
       {sections.includes('footer') && <PageFooter />}
     </div>
   </div></AppearanceContext.Provider>

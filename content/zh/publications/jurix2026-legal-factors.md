@@ -3,6 +3,7 @@ id: jurix2026-legal-factors
 title: "Where Do Legal Factors Live in LLMs?"
 authors: [Li Zhang, Kevin D. Ashley]
 venue: JURIX 2026
+summary: "Do language models encode the same distinctions lawyers use to compare cases?"
 venueType: conference
 year: 2026
 month: October

@@ -3,6 +3,7 @@ id: jurix2025-overruled
 title: "Do LLMs Truly Understand When a Precedent Is Overruled?"
 authors: [Li Zhang, Jaromir Savelka, Kevin Ashley]
 venue: JURIX
+summary: "Can AI trace how a ruling changes the authority of earlier cases?"
 venueType: conference
 year: 2025
 status: published

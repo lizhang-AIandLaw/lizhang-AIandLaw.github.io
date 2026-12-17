@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useLocalizedData } from '@/hooks/useLocalizedData'
 import service from '@content/service.json'
+import type { About } from '@/types'
 import type { NewsDisplaySlotProps } from '../slots'
 import { assetUrl, periodStart } from './utils'
 
@@ -18,14 +19,32 @@ function BoldText({ text }: { text: string }) {
     ? <strong key={index}>{part.slice(2, -2)}</strong> : part)}</>
 }
 
+function ResearchArea({ area }: { area: NonNullable<About['researchAreas']>[number] }) {
+  const [expanded, setExpanded] = useState(false)
+  const links = expanded ? area.links : area.links.slice(0, area.visibleLinks)
+  return <article>
+    <div className="research-heading">
+      <img src={assetUrl(area.illustration)} width="38" height="38" alt="" />
+      <h3>{area.title}</h3>
+    </div>
+    <h4>{area.question}</h4>
+    <p>{area.description}</p>
+    <div className="research-links">
+      {links.map(({ label, url }) => <a href={url} key={url} target="_blank" rel="noreferrer">{label}</a>)}
+      {area.links.length > area.visibleLinks && <button aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+        {expanded ? 'Less −' : 'More +'}
+      </button>}
+    </div>
+  </article>
+}
+
 export function Bio() {
-  const { t } = useTranslation()
   const { about } = useLocalizedData()
-  if (!about.journey) return null
-  return <Section id="about" title={t('academic.about')}>
-    {/* This HTML is generated at build time from the owner's existing Markdown. */}
-    {about.journeyHtml ? <div className="academic-prose" dangerouslySetInnerHTML={{ __html: about.journeyHtml }} />
-      : <div className="academic-prose"><p>{about.journey}</p></div>}
+  if (!about.researchAreas?.length) return null
+  return <Section id="research" title="Research">
+    <div className="research-areas">
+      {about.researchAreas.map(area => <ResearchArea key={area.title} area={area} />)}
+    </div>
   </Section>
 }
 

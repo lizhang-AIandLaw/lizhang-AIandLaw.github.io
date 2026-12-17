@@ -33,6 +33,7 @@ authors:
   - Charles Clarke
   - Hu Wei
 venue: ACL 2026 Main
+summary: "How do we turn lawyers’ standards for good work into a meaningful test for AI?"
 venueType: conference
 year: 2026
 status: accepted
