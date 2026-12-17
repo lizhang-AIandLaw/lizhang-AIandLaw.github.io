@@ -41,6 +41,8 @@ export interface Experience {
     courses: {
       course: string
       institution: string
+      institutionUrl?: string
+      illustration?: string
       year: string
     }[]
   }

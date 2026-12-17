@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { Navigate, useLocation } from 'react-router-dom'
 import { useLocalizedData } from '@/hooks/useLocalizedData'
 import { useSlot } from '../context'
 import { DEFAULT_SECTIONS, type SlotName } from '../slots'
@@ -13,34 +14,54 @@ function HomeSection({ name }: { name: SlotName }) {
 
 export function Home() {
   const { siteConfig } = useLocalizedData()
+  const { hash, search } = useLocation()
+  if (hash === '#service') return <Navigate replace to={{ pathname: '/experience', search, hash }} />
   const sections = siteConfig.sections ?? DEFAULT_SECTIONS
   return <>{sections.filter(name => name !== 'footer' && name !== 'navbar')
     .filter(name => DEFAULT_SECTIONS.includes(name as SlotName))
     .map(name => <HomeSection key={name} name={name as SlotName} />)}</>
 }
 
+interface TimelineHeadingProps {
+  title: string
+  period: string
+  organization: string
+  url?: string
+  illustration?: string
+  location?: string
+}
+
+function TimelineHeading({ title, period, organization, url, illustration, location }: TimelineHeadingProps) {
+  return <>
+    {illustration && <img src={assetUrl(illustration)} width="36" height="36" alt="" />}
+    <div className="position-heading">
+      <h3>{title}</h3>
+      <p className="academic-date">{period}</p>
+    </div>
+    <p className="academic-position-org">
+      {url ? <a href={assetUrl(url)} target="_blank" rel="noreferrer">{organization}<span aria-hidden="true"> ↗</span></a> : organization}
+      {location && <span>{location}</span>}
+    </p>
+  </>
+}
+
 export function Experience() {
   const { t, i18n } = useTranslation()
   const { experience, experienceTimeline } = useLocalizedData()
+  const Service = useSlot('service')
   const date = (value: string) => new Intl.DateTimeFormat(i18n.language === 'zh' ? 'zh-CN' : 'en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(value))
   return <>
     <div className="academic-page-heading"><h2>{t('nav.experience')}</h2></div>
     <Section id="education" title={t('academic.education')}>
-      <ul className="academic-records">{experience.education.courses.map(item => <li key={item.course}>
-        <span className="academic-date">{item.year}</span><div><strong>{item.course}</strong><p>{item.institution}</p></div>
-      </li>)}</ul>
+      <div className="position-timeline">{experience.education.courses.map(item => <article key={item.course}>
+        <TimelineHeading title={item.course} period={item.year} organization={item.institution}
+          url={item.institutionUrl} illustration={item.illustration} />
+      </article>)}</div>
     </Section>
     <Section id="positions" title={t('academic.positions')}>
       <div className="position-timeline">{[...experienceTimeline].sort((a, b) => b.start.localeCompare(a.start)).map(item => <article key={`${item.company}-${item.start}`}>
-        {item.illustration && <img src={assetUrl(item.illustration)} width="36" height="36" alt="" />}
-        <div className="position-heading">
-          <h3>{item.title}</h3>
-          <p className="academic-date">{date(item.start)} — {item.end ? date(item.end) : t('experience.present')}</p>
-        </div>
-        <p className="academic-position-org">
-          {item.companyUrl ? <a href={assetUrl(item.companyUrl)} target="_blank" rel="noreferrer">{item.company}<span aria-hidden="true"> ↗</span></a> : item.company}
-          {item.location && <span>{item.location}</span>}
-        </p>
+        <TimelineHeading title={item.title} period={`${date(item.start)} — ${item.end ? date(item.end) : t('experience.present')}`}
+          organization={item.company} url={item.companyUrl} illustration={item.illustration} location={item.location} />
         <p>{item.summary}</p>
         {item.highlights.length > 0 && <details>
           <summary>{t('projects.details')}</summary>
@@ -48,6 +69,7 @@ export function Experience() {
         </details>}
       </article>)}</div>
     </Section>
+    <Service />
   </>
 }
 

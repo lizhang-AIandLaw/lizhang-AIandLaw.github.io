@@ -119,7 +119,7 @@ export function Footer() {
 }
 
 export default function Layout({ children }: LayoutProps) {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   usePageViews(pathname)
   const { i18n, t } = useTranslation()
   const { siteConfig } = useLocalizedData()
@@ -145,7 +145,11 @@ export default function Layout({ children }: LayoutProps) {
     try { localStorage.setItem('academic-appearance', appearance) } catch { /* Preference storage is optional. */ }
   }, [appearance])
 
-  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  useEffect(() => {
+    const target = hash && document.getElementById(hash.slice(1))
+    if (target) target.scrollIntoView()
+    else window.scrollTo(0, 0)
+  }, [pathname, hash])
   useEffect(() => {
     document.documentElement.lang = i18n.language
     const label = navItems.find(item => item.path === pathname)

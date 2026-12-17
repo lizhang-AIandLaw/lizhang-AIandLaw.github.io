@@ -83,9 +83,16 @@
 .academic-records { list-style: none; display: grid; gap: 22px; font-size: 16px; }
 .academic-records > li { display: grid; grid-template-columns: 125px minmax(0, 1fr); gap: 20px; }
 .academic-records p { color: var(--academic-muted); font-size: 15px; }
-.academic-service { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; font-size: 15px; }
-.academic-service h3 { font-size: 15px; color: var(--academic-secondary); margin-bottom: 11px; }
-.academic-service ul { list-style: none; display: grid; gap: 8px; color: var(--academic-secondary); }
+#service .academic-section-heading { border: 0; padding-bottom: 0; margin-bottom: 14px; }
+.academic-service { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 44px; }
+.academic-service > div, .academic-service ul { display: grid; grid-template-rows: subgrid; }
+.academic-service h3 { margin-bottom: 12px; font-size: 20px; font-weight: 700; letter-spacing: -.016em; }
+.academic-service ul { grid-row: 2 / -1; list-style: none; }
+.academic-service li { position: relative; padding-left: 18px; font-size: 17px; line-height: 1.45; color: var(--academic-secondary); text-wrap: balance; }
+.academic-service li + li { margin-top: 11px; }
+.academic-service li::before { content: ""; position: absolute; top: .57em; left: 4px; width: 5px; height: 5px; background: #578cd7; }
+.academic-service > div:last-child li::before { background: #319486; }
+.academic-service li span { white-space: nowrap; font-size: .92em; font-weight: 550; color: var(--academic-muted); }
 .academic-contact { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px 24px; font-size: 14px; }
 .academic-contact span { font-size: 15px; color: var(--academic-muted); }
 .academic-footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin: 15px 0 0; padding: 20px 0 32px; border-top: 1px solid var(--academic-line); color: var(--academic-muted); font-size: 14px; }
@@ -105,8 +112,10 @@
   left: calc(var(--icon) / 2); width: 1px; background: var(--academic-line);
 }
 .position-timeline img { position: absolute; top: 0; left: 0; width: var(--icon); height: var(--icon); image-rendering: pixelated; }
-.position-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 14px; flex-wrap: wrap; }
-.position-heading h3 { font-size: 20px; font-weight: 700; color: var(--academic-ink); letter-spacing: -.015em; line-height: 1.3; }
+.position-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 4px 14px; }
+.position-heading h3 { font-size: 20px; font-weight: 700; color: var(--academic-ink); letter-spacing: -.015em; line-height: 1.3; text-wrap: balance; }
+#education .academic-position-org { margin-bottom: 0; }
+#education article:not(:last-child) { padding-bottom: 24px; }
 .academic-position-org { margin: 3px 0 7px; color: var(--academic-muted); font-size: 16px; }
 .academic-position-org a { font-weight: 550; }
 .academic-position-org a span { white-space: nowrap; }
@@ -241,15 +250,17 @@
   .academic-profile-links a:first-child { flex-basis: 100%; }
   .academic-profile-links a { gap: 5px; }
   .pittsburgh { margin: 19px 0 27px; }
-  .academic-service { grid-template-columns: 1fr; gap: 26px; }
+  .academic-service, .academic-service > div, .academic-service ul { display: block; }
+  .academic-service > div + div { margin-top: 22px; }
+  .academic-service h3 { font-size: 18px; }
   .research-areas h4 { margin-top: 10px; }
   .academic-section { margin-bottom: 34px; }
   .academic-records > li, .academic-entry summary { grid-template-columns: 1fr; gap: 2px; }
   .academic-entry > p { margin-left: 0; }
   .academic-news-row { grid-template-columns: 1fr; gap: 4px; }
   .position-timeline { --icon: 28px; --indent: 38px; font-size: 16px; }
-  .position-heading { flex-direction: column-reverse; gap: 2px; }
-  .position-heading h3 { font-size: 19px; text-wrap: balance; }
+  .position-heading { display: flex; flex-direction: column-reverse; gap: 2px; }
+  .position-heading h3 { font-size: 19px; }
   #positions h2 { text-wrap: balance; }
   .academic-position-org > span { display: block; font-size: 15px; }
   .academic-position-org > span::before { content: none; }

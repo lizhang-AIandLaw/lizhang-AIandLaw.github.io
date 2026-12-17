@@ -105,9 +105,18 @@ export function Awards() {
 
 export function Service() {
   const { t } = useTranslation()
+  const groups = [
+    { title: t('service.conferences'), venues: service.conferences },
+    { title: t('service.journals'), venues: service.journals },
+  ]
+  const rows = 1 + Math.max(...groups.map(group => group.venues.length))
   return <Section id="service" title={t('service.title')}><div className="academic-service">
-    {[{ title: t('service.conferences'), venues: service.conferences }, { title: t('service.journals'), venues: service.journals }].map(group => <div key={group.title}>
-      <h3>{group.title}</h3><ul>{group.venues.map(venue => <li key={venue}>{venue}</li>)}</ul>
+    {groups.map(group => <div key={group.title} style={{ gridRow: `span ${rows}` }}>
+      <h3>{group.title}</h3>
+      <ul>{group.venues.map(venue => {
+        const [name, host] = venue.split(' @ ')
+        return <li key={venue}>{name}{host && <> <span>@ {host}</span></>}</li>
+      })}</ul>
     </div>)}
   </div></Section>
 }

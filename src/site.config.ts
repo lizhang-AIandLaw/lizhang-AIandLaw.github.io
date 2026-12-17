@@ -36,8 +36,8 @@ export const selectedPublicationOrder = siteConfig.selectedPublicationIds
 /** Auto-generated navigation from enabled features */
 export const navItems = [
   { path: '/', labelKey: 'nav.home' },
-  ...(siteConfig.features.publications ? [{ path: '/publications', labelKey: 'nav.publications' }] : []),
   ...(siteConfig.features.experience ? [{ path: '/experience', labelKey: 'nav.experience' }] : []),
+  ...(siteConfig.features.publications ? [{ path: '/publications', labelKey: 'nav.publications' }] : []),
   ...(siteConfig.features.projects ? [{ path: '/projects', labelKey: 'nav.projects' }] : []),
   ...(siteConfig.features.articles ? [{ path: '/articles', labelKey: 'nav.articles' }] : []),
   ...(siteConfig.features.guide !== false ? [{ path: '/guide', labelKey: 'nav.guide' }] : []),

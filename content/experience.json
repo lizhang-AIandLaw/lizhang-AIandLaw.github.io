@@ -4,22 +4,30 @@
       {
         "course": "Doctor of Philosophy in Intelligent Systems",
         "institution": "University of Pittsburgh",
-        "year": "Aug. 2024 - Apr. 2028"
+        "institutionUrl": "https://www.pitt.edu/",
+        "illustration": "/images/pixel/pitt.svg",
+        "year": "Aug 2024 — Apr 2028"
       },
       {
         "course": "Master of Computational Law",
         "institution": "Tsinghua University",
-        "year": "Sep. 2019 - Jun. 2022"
+        "institutionUrl": "https://www.tsinghua.edu.cn/en/index.htm",
+        "illustration": "/images/pixel/tsinghua.svg",
+        "year": "Sep 2019 — Jun 2022"
       },
       {
         "course": "Study Abroad in College of Engineering and Computer Science",
         "institution": "Australian National University",
-        "year": "Jul. 2017 - Dec. 2017"
+        "institutionUrl": "https://www.anu.edu.au/",
+        "illustration": "/images/pixel/anu.svg",
+        "year": "Jul 2017 — Dec 2017"
       },
       {
         "course": "Bachelor of Electrical Engineering",
         "institution": "China University of Mining and Technology",
-        "year": "Sep. 2015 - Jun. 2019"
+        "institutionUrl": "https://global.cumt.edu.cn/",
+        "illustration": "/images/pixel/cumt.svg",
+        "year": "Sep 2015 — Jun 2019"
       }
     ]
   },
