@@ -97,6 +97,7 @@ export interface About {
     illustration: string
     visibleLinks: number
     question: string
+    shortQuestion?: string
     description: string
     links: { label: string; url: string }[]
   }[]

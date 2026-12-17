@@ -27,7 +27,10 @@ function ResearchArea({ area }: { area: NonNullable<About['researchAreas']>[numb
       <img src={assetUrl(area.illustration)} width="38" height="38" alt="" />
       <h3>{area.title}</h3>
     </div>
-    <h4>{area.question}</h4>
+    <h4>{area.shortQuestion ? <>
+      <span className="question-full">{area.question}</span>
+      <span className="question-short">{area.shortQuestion}</span>
+    </> : area.question}</h4>
     <p>{area.description}</p>
     <div className="research-links">
       {links.map(({ label, url }) => <a href={url} key={url} target="_blank" rel="noreferrer">{label}</a>)}

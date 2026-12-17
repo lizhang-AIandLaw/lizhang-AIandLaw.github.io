@@ -47,7 +47,8 @@ researchAreas:
   - title: "Evaluation & Benchmarks"
     illustration: "/images/pixel/eval.svg"
     visibleLinks: 3
-    question: "How well do agents handle expert tasks?"
+    question: "What’s the gap between agents and human professionals?"
+    shortQuestion: "What’s the gap between agents and experts?"
     description: "I design benchmarks to test whether AI agents meet the standards of professional practice."
     links:
       - { label: "ALawBench", url: "https://openreview.net/forum?id=vERdfOuxF3" }
@@ -59,7 +60,7 @@ researchAreas:
   - title: "Training & Optimization"
     illustration: "/images/pixel/train.svg"
     visibleLinks: 2
-    question: "How can we improve their performance?"
+    question: "How can we narrow that gap?"
     description: "I study how to train agents to recognize mistakes and apply what they learn to new tasks."
     links:
       - { label: "DenseMixer", url: "https://fengyao.notion.site/moe-posttraining" }
