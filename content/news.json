@@ -4,6 +4,19 @@
     "badge": "Publication",
     "icon": "FaFileAlt",
     "iconColor": "blue.400",
+    "title": "ALawBench accepted to ICLR 2027",
+    "description": "We tested 21 models on whether they could verify company records, identify legal risks, and write a due diligence report for an IPO.",
+    "date": "Dec 2026",
+    "sortDate": "2026-12",
+    "links": [
+      { "text": "OpenReview", "url": "https://openreview.net/forum?id=vERdfOuxF3", "icon": "FaFileAlt" }
+    ]
+  },
+  {
+    "type": "publication",
+    "badge": "Publication",
+    "icon": "FaFileAlt",
+    "iconColor": "blue.400",
     "title": "Where Do Legal Factors Live in LLMs? accepted to JURIX 2026",
     "description": "Connecting symbolic legal knowledge with learned representations: linear probes and sparse auto-encoders locate CATO factors within three open language models.",
     "date": "Oct 2026",
