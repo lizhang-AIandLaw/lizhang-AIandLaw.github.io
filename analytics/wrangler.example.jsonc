@@ -1,0 +1,25 @@
+{
+  "name": "lizhang-visits",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {
+    "enabled": false
+  },
+  "vars": {
+    "SITE_ORIGIN": "https://lizhang-aiandlaw.github.io"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "homepage-visits",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "11 4 * * *"
+    ]
+  }
+}

@@ -27,6 +27,8 @@ jobs:
 
       - run: npm ci
       - run: npm run build
+        env:
+          VITE_VISITS_ORIGIN: ${{ vars.VISITS_ORIGIN }}
 
       - uses: actions/upload-pages-artifact@v3
         with:

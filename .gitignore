@@ -27,3 +27,8 @@ dist-ssr
 
 # Local visual review captures
 /design/typography-preview/*.png
+
+# Private visitor analytics
+analytics/.wrangler/
+analytics/wrangler.jsonc
+analytics/.dev.vars*

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { FaSun, FaMoon, FaDesktop } from 'react-icons/fa'
 import { LuMail, LuFileText } from 'react-icons/lu'
 import { useLocalizedData } from '@/hooks/useLocalizedData'
+import { usePageViews } from '@/hooks/usePageViews'
 import { navItems } from '@/site.config'
 import { useSlot } from '../context'
 import { DEFAULT_SECTIONS } from '../slots'
@@ -119,6 +120,7 @@ export function Footer() {
 
 export default function Layout({ children }: LayoutProps) {
   const { pathname } = useLocation()
+  usePageViews(pathname)
   const { i18n, t } = useTranslation()
   const { siteConfig } = useLocalizedData()
   const Navbar = useSlot('navbar')

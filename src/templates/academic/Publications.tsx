@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useLocalizedData } from '@/hooks/useLocalizedData'
 import type { Publication } from '@/types'
-import { assetUrl, shortVenue } from './utils'
+import { assetUrl } from './utils'
 import { Section } from './Sections'
 
 export function PublicationEntry({ publication: pub, preview = false }: { publication: Publication; preview?: boolean }) {
@@ -85,69 +85,16 @@ export function SelectedPublications() {
 
 export default function Publications() {
   const { t } = useTranslation()
-  const { publications, siteConfig } = useLocalizedData()
-  const [params, setParams] = useSearchParams()
-  const query = params.get('q') ?? ''
-  const year = params.get('year') ?? 'all'
-  const category = params.get('show') ?? 'all'
-  const venue = params.get('venue') ?? 'all'
-  const topic = params.get('topic') ?? 'all'
-  const [filtersOpen, setFiltersOpen] = useState(venue !== 'all' || topic !== 'all')
-  const updateFilter = (key: string, value: string) => setParams(previous => {
-    const next = new URLSearchParams(previous)
-    if (!value || value === 'all') next.delete(key)
-    else next.set(key, value)
-    return next
-  }, { replace: true })
-  const years = [...new Set(publications.map(pub => pub.year))].sort((a, b) => b - a)
-  const venues = [...new Set(publications.map(pub => shortVenue(pub.venue)))].sort()
-  const topics = [...new Set(publications.flatMap(pub => pub.keywords ?? []))].sort()
-  const categories = [
-    { id: 'all', label: t('academic.allPapers'), match: () => true },
-    { id: 'selected', label: t('academic.representative'), match: (pub: Publication) => siteConfig.selectedPublicationIds.includes(pub.id) },
-    { id: 'first', label: t('academic.firstAuthor'), match: (pub: Publication) => Boolean(pub.isFirstAuthor || pub.isCoFirst) },
-    { id: 'awards', label: t('academic.awardPapers'), match: (pub: Publication) => Boolean(pub.specialBadges?.some(badge => /\b(best|award|prize)\b/i.test(badge))) },
-  ]
-  const categoryFilter = categories.find(item => item.id === category) ?? categories[0]
-  const active = Boolean(query || year !== 'all' || category !== 'all' || venue !== 'all' || topic !== 'all')
-  const filtered = publications.filter(pub =>
-    (year === 'all' || pub.year === Number(year)) &&
-    categoryFilter.match(pub) &&
-    (venue === 'all' || shortVenue(pub.venue) === venue) &&
-    (topic === 'all' || pub.keywords?.includes(topic)) &&
-    `${pub.title} ${pub.authors.join(' ')} ${pub.venue} ${pub.keywords?.join(' ') ?? ''}`.toLowerCase().includes(query.toLowerCase().trim())
-  ).sort((a, b) => b.year - a.year || (a.sortOrder ?? 999) - (b.sortOrder ?? 999) || a.title.localeCompare(b.title))
+  const { publications } = useLocalizedData()
+  const papers = [...publications].sort((a, b) =>
+    b.year - a.year || (a.sortOrder ?? 999) - (b.sortOrder ?? 999) || a.title.localeCompare(b.title))
+  const years = [...new Set(papers.map(pub => pub.year))]
   return <>
-    <div className="academic-page-heading"><h2>{t('nav.publications')}</h2><p>{t('academic.publicationCount', { count: publications.length })}</p></div>
-    <div className="academic-filter-tabs" role="group" aria-label={t('academic.filterBy')}>
-      {categories.map(item => <button key={item.id} aria-pressed={categoryFilter.id === item.id} onClick={() => updateFilter('show', item.id)}>
-        {item.label}<span>{publications.filter(item.match).length}</span>
-      </button>)}
-    </div>
-    <div className="academic-filters">
-      <label><span>{t('academic.search')}</span><input type="search" value={query} onChange={event => updateFilter('q', event.target.value)} placeholder={t('academic.searchPlaceholder')} /></label>
-      <label><span>{t('academic.year')}</span><select value={year} onChange={event => updateFilter('year', event.target.value)}>
-        <option value="all">{t('academic.allYears')}</option>{years.map(item => <option key={item}>{item}</option>)}
-      </select></label>
-    </div>
-    <button className="academic-filter-toggle" onClick={() => setFiltersOpen(!filtersOpen)} aria-expanded={filtersOpen} aria-controls="publication-filters">
-      {t('academic.moreFilters')}{venue !== 'all' || topic !== 'all' ? ' •' : ''} <span aria-hidden="true">{filtersOpen ? '−' : '+'}</span>
-    </button>
-    <div className="academic-filter-panel" id="publication-filters" hidden={!filtersOpen}>
-      <div role="group" aria-label={t('academic.venue')}><h3>{t('academic.venue')}</h3><div className="academic-filter-chips">
-        <button aria-pressed={venue === 'all'} onClick={() => updateFilter('venue', 'all')}>{t('academic.allVenues')}</button>
-        {venues.map(item => <button key={item} aria-pressed={venue === item} onClick={() => updateFilter('venue', item)}>{item}</button>)}
-      </div></div>
-      <label className="academic-topic"><span>{t('academic.topic')}</span><select value={topic} onChange={event => updateFilter('topic', event.target.value)}>
-        <option value="all">{t('academic.allTopics')}</option>{topics.map(item => <option key={item}>{item}</option>)}
-      </select></label>
-    </div>
-    <div className="academic-results"><p className="academic-result-count" role="status">{t('academic.results', { count: filtered.length })}</p>
-      {active && <button className="academic-inline-button" onClick={() => setParams({}, { replace: true })}>{t('academic.clearFilters')}</button>}
-    </div>
-    {years.filter(item => filtered.some(pub => pub.year === item)).map(item => <Section key={item} id={`year-${item}`} title={String(item)}>
-      <div className="academic-papers">{filtered.filter(pub => pub.year === item).map(pub => <PublicationEntry key={pub.id} publication={pub} />)}</div>
+    <div className="academic-page-heading"><h2>{t('nav.publications')}</h2></div>
+    {years.map(year => <Section key={year} id={`year-${year}`} title={String(year)}>
+      <div className="academic-papers">{papers.filter(pub => pub.year === year).map(pub =>
+        <PublicationEntry key={pub.id} publication={pub} />)}</div>
     </Section>)}
-    {!filtered.length && <p className="academic-empty">{t('academic.noPublications')}</p>}
+    {!papers.length && <p className="academic-empty">{t('academic.noPublications')}</p>}
   </>
 }
