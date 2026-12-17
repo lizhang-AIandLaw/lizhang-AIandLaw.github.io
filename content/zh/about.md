@@ -60,7 +60,7 @@ researchAreas:
     illustration: "/images/pixel/train.svg"
     visibleLinks: 2
     question: "How can agents close the gap?"
-    description: "I study how to train agents to recognize mistakes and apply what they learn to new tasks."
+    description: "I study how agents can learn from experience and feedback to match expert performance."
     links:
       - { label: "DenseMixer", url: "https://fengyao.notion.site/moe-posttraining" }
       - { label: "Tool-Integrated RL Verification", url: "https://arxiv.org/abs/2601.20221" }
