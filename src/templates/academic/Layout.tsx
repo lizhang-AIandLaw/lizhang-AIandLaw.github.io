@@ -56,13 +56,20 @@ export function Profile({ avatar }: HeroSlotProps) {
   </section>
 }
 
-const dogs = [
+const pets = [
   ['golden', 'Golden Retriever'],
+  ['tabby', 'Orange Tabby'],
   ['collie', 'Border Collie'],
+  ['siamese', 'Siamese Cat'],
   ['husky', 'Husky'],
+  ['calico', 'Calico Cat'],
+  ['corgi', 'Corgi'],
+  ['tuxedo', 'Tuxedo Cat'],
+  ['beagle', 'Beagle'],
+  ['poodle', 'Poodle'],
 ]
 
-function PixelDog() {
+function PixelPet() {
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
   const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -74,13 +81,13 @@ function PixelDog() {
   }, [])
   useEffect(() => {
     if (paused || reduced) return
-    const timer = window.setInterval(() => setIndex(i => (i + 1) % dogs.length), 6000)
+    const timer = window.setInterval(() => setIndex(i => (i + 1) % pets.length), 6000)
     return () => window.clearInterval(timer)
   }, [paused, reduced])
-  const action = reduced ? 'Next dog' : paused ? 'Resume rotation' : 'Pause rotation'
-  return <button type="button" className="pixel-dog" title={action} aria-label={`${dogs[index][1]} · ${action}`}
-    onClick={() => reduced ? setIndex((index + 1) % dogs.length) : setPaused(!paused)}>
-    {dogs.map(([file], i) => <img key={file} src={assetUrl(`images/pixel/${file}.svg`)} alt="" hidden={index !== i} width="40" height="37" />)}
+  const action = reduced ? 'Next pet' : paused ? 'Resume rotation' : 'Pause rotation'
+  return <button type="button" className="pixel-pet" title={action} aria-label={`${pets[index][1]} · ${action}`}
+    onClick={() => reduced ? setIndex((index + 1) % pets.length) : setPaused(!paused)}>
+    {pets.map(([file], i) => <img key={file} src={assetUrl(`images/pixel/${file}.svg`)} alt="" hidden={index !== i} width="40" height="37" />)}
   </button>
 }
 
@@ -88,7 +95,7 @@ export function Navigation() {
   const { t } = useTranslation()
   const { siteConfig } = useLocalizedData()
   return <header className="academic-header">
-    <div className="academic-brand"><PixelDog /><NavLink to="/">{siteConfig.name.display}</NavLink></div>
+    <div className="academic-brand"><PixelPet /><NavLink to="/">{siteConfig.name.display}</NavLink></div>
     <nav aria-label={t('nav.navigation')}>
       {navItems.map(item => <NavLink key={item.path} to={item.path} end={item.path === '/'}>{t(item.labelKey)}</NavLink>)}
     </nav>
@@ -140,7 +147,9 @@ export default function Layout({ children }: LayoutProps) {
   useEffect(() => {
     document.documentElement.lang = i18n.language
     const label = navItems.find(item => item.path === pathname)
-    document.title = `${siteConfig.name.display} · ${label ? t(label.labelKey) : t('nav.home')}`
+    document.title = pathname === '/' || !label
+      ? `${siteConfig.name.display}’s Desk · AI & Law`
+      : `${siteConfig.name.display} · ${t(label.labelKey)}`
   }, [pathname, i18n.language, siteConfig.name.display, t])
 
   return <AppearanceContext.Provider value={{ appearance, setAppearance }}><div className="academic-site" data-appearance={appearance === 'system' ? (systemDark ? 'dark' : 'light') : appearance}>
