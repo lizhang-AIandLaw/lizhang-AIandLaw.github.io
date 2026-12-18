@@ -8,7 +8,7 @@ export function usePageViews(pathname: string) {
     const page = pages.get(pathname.replace(/\/$/, '') || '/')
     if (!endpoint || !page || navigator.doNotTrack === '1' ||
         ('globalPrivacyControl' in navigator && navigator.globalPrivacyControl)) return
-    if (location.origin !== 'https://lizhang-aiandlaw.github.io' && !import.meta.env.DEV) return
+    if (location.origin !== 'https://lizhang.dev' && !import.meta.env.DEV) return
 
     function record() {
       if (document.visibilityState !== 'visible') return

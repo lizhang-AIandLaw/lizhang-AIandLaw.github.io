@@ -6,6 +6,7 @@
 
 ## 当前状态
 
+- 主页正式地址为 `https://lizhang.dev/`，CV 为 `https://lizhang.dev/files/LiZhangCV2026.pdf`。GitHub Pages 在仓库设置中绑定域名，使用 Actions 部署。Cloudflare 仅提供 DNS 解析，保留 GitHub 归属验证 TXT。更换域名时同步修改 `src/hooks/usePageViews.ts` 和统计 Worker 的 `SITE_ORIGIN`，分别部署并验证。
 - 2026-12-17，用户确认发布 E 版匹兹堡像素风主页。线上版本以 GitHub Actions 的 Deploy to GitHub Pages 结果为准。
 - 使用 `academic` 模板，正文英文。保持自然的第一人称和有辨识度的像素细节，用颜色和图标提示链接。避免堆数字、装饰性标签和访客答题环节。
 
