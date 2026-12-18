@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>本机访问设置 · Li Zhang’s Desk</title>
+  <link rel="icon" href="./favicon-golden.svg">
+  <style>
+    :root { color-scheme: light dark; --link: #1d5e9d; --muted: #515965; }
+    body { margin: 0; font: 16px/1.65 system-ui, sans-serif; background: #fff; color: #21242c; }
+    main { max-width: 30rem; margin: 10vh auto; padding: 0 24px; }
+    header { display: flex; align-items: center; gap: 10px; font-weight: 650; }
+    img { image-rendering: pixelated; }
+    h1 { font-size: 1.6rem; margin: 32px 0 10px; }
+    p { color: var(--muted); }
+    #status { color: var(--link); font-weight: 600; }
+    button { background: #205d96; color: white; padding: 9px 16px; border: 0;
+      border-radius: 6px; font: inherit; cursor: pointer; margin-right: 14px; }
+    a { color: var(--link); text-underline-offset: 4px; }
+    @media (prefers-color-scheme: dark) {
+      :root { --link: #9dbdff; --muted: #bbc6d5; }
+      body { background: #101827; color: #e6edf7; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header><img src="./favicon-golden.svg" width="32" height="32" alt="">Li Zhang’s Desk</header>
+    <h1>本机访问设置</h1>
+    <p id="status" role="status">请启用 JavaScript 查看当前设置。</p>
+    <p>排除后，这个浏览器访问首页、经历页和论文页时都不会上报浏览量。设置只保存在当前浏览器中，清除网站数据后需重新设置。历史统计不变。</p>
+    <button id="toggle" type="button" hidden></button>
+    <a href="./">返回主页</a>
+  </main>
+  <script>
+    const key = 'exclude-page-views'
+    const message = document.getElementById('status')
+    const toggle = document.getElementById('toggle')
+
+    function update(action) {
+      try {
+        if (action === 'exclude') localStorage.setItem(key, '1')
+        if (action === 'restore') localStorage.removeItem(key)
+        const excluded = localStorage.getItem(key) === '1'
+        message.textContent = excluded ? '已排除此浏览器的访问' : '此浏览器尚未设置排除'
+        toggle.textContent = excluded ? '恢复默认统计' : '排除此浏览器'
+        toggle.value = excluded ? 'restore' : 'exclude'
+        toggle.hidden = false
+      } catch {
+        message.textContent = '无法访问本地存储，请允许此网站保存数据后重试。'
+        toggle.hidden = true
+      }
+    }
+
+    toggle.addEventListener('click', () => update(toggle.value))
+    window.addEventListener('storage', () => update())
+    window.addEventListener('pageshow', () => update())
+    update()
+  </script>
+</body>
+</html>

@@ -5,6 +5,7 @@ GitHub Pages serves the website. A separate Cloudflare Worker accepts empty POST
 ## Data and limitations
 
 - Every visible route visit counts once. Reloads and later visits count again. The client skips DNT and GPC browsers and sends no cookies, referrer, URL parameters, or persistent identifier.
+- To exclude your own visits, open `/visits.html` on the live site and select 排除此浏览器 in each browser profile. This untracked page toggles the local flag `exclude-page-views`. The site checks it before each submission. Select 恢复默认统计 to undo. Clearing site data or changing origins resets the preference. Existing counts cannot be attributed to an individual.
 - Cloudflare processes the request, including its network address. Only the network country code, server time, page code and estimated class are written to D1. The database retains at most 100 recent views and a daily cleanup removes records older than seven days. The dashboard shows up to 20 recent entries. Aggregates by hour and by country/page/class remain.
 - Class labels use browser automation signals and declared user agents. They do not prove identity. Software can imitate browsers or spoof the allowed Origin. Ad blockers and non-scripted crawls can go uncounted.
 - The static site continues to work if the Worker or database is unavailable. Removing the repository variable and rebuilding pauses collection. Keep the account on the free plan. Monitor quotas under Workers and D1.

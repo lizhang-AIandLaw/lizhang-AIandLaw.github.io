@@ -13,6 +13,12 @@ export function usePageViews(pathname: string) {
     function record() {
       if (document.visibilityState !== 'visible') return
       document.removeEventListener('visibilitychange', record)
+      // Read at send time so changes in /visits.html also apply to open tabs.
+      try {
+        if (localStorage.getItem('exclude-page-views') === '1') return
+      } catch {
+        // Storage can be unavailable. Keep the default behavior in that case.
+      }
       const mode = navigator.webdriver ? 'automated' : 'browser'
       void fetch(`${endpoint}/view/${page}/${mode}`, {
         method: 'POST', mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer',
