@@ -37,7 +37,7 @@
 
 - `hero` 显示问候、头像、研究定位、简介、可展开的 How I got here、邮箱与学术链接。Google Scholar、GitHub、LinkedIn 和 CV 均带图标与文字，CV 只设一个入口。办公地址放在页脚。
 - 顶栏放像素猫狗、姓名、导航与外观切换。金毛开场，奶牛猫收尾，五只狗和五只猫每 6 秒交替轮换，点击可暂停和恢复。系统设置减少动态效果时改为手动切换。顺序见 `Layout.tsx` 的 `pets`。
-- 首页标签为 “Li Zhang’s Desk · AI & Law”，`index.html` 和 `Layout.tsx` 同步维护。子页保留姓名和栏目名。标签页固定使用 16 × 16 像素金毛，`public/favicon-golden.svg` 和 `public/favicon.ico`（16、32、48 像素）需同步维护。
+- 首页标签为 `Li Zhang's Desk`，`index.html` 和 `Layout.tsx` 同步维护。子页保留姓名和栏目名。标签页固定使用 16 × 16 像素金毛，`public/favicon-golden.svg` 和 `public/favicon.ico`（16、32、48 像素）需同步维护。
 - `bio` 在匹兹堡天际线下、News 前显示 Research。评测和训练方向使用简单的像素放大镜和芯片。两个单行问题使用平行句式，第一句比较智能体和专业人士的表现，第二句追问如何缩小差距。桌面和手机使用相同的简短问句。每个方向再用一句话概述长期研究目标，具体工作交给论文条目说明。两栏的标题、问题、说明和链接逐行对齐，默认保持相同行数。`visibleLinks` 决定默认显示数量，其他链接通过 More 展开。
 - 详细工作职责、完整教育时间线、成绩等放 Experience；不再把整套经历复制到首页。
 - News 记录发生了什么新事件；代表论文记录成果本身。二者可以指向同一论文，但文字应承担不同功能。

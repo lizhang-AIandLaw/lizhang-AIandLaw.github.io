@@ -154,7 +154,7 @@ export default function Layout({ children }: LayoutProps) {
     document.documentElement.lang = i18n.language
     const label = navItems.find(item => item.path === pathname.replace(/\/$/, ''))
     document.title = pathname === '/' || !label
-      ? `${siteConfig.name.display}’s Desk · AI & Law`
+      ? `${siteConfig.name.display}'s Desk`
       : `${siteConfig.name.display} · ${t(label.labelKey)}`
   }, [pathname, i18n.language, siteConfig.name.display, t])
 
