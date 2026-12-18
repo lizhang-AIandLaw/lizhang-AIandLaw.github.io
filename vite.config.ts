@@ -19,6 +19,11 @@ export default defineConfig({
         try {
           mkdirSync(outDir, { recursive: true })
           copyFileSync(resolve(outDir, 'index.html'), resolve(outDir, '404.html'))
+          // Serve direct links on GitHub Pages without returning an HTTP 404.
+          for (const route of ['experience', 'publications']) {
+            mkdirSync(resolve(outDir, route), { recursive: true })
+            copyFileSync(resolve(outDir, 'index.html'), resolve(outDir, route, 'index.html'))
+          }
           writeFileSync(resolve(outDir, '.nojekyll'), '')
         } catch {
           // Build output not available (e.g. dev mode) — skip

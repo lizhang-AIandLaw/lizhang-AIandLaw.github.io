@@ -152,7 +152,7 @@ export default function Layout({ children }: LayoutProps) {
   }, [pathname, hash])
   useEffect(() => {
     document.documentElement.lang = i18n.language
-    const label = navItems.find(item => item.path === pathname)
+    const label = navItems.find(item => item.path === pathname.replace(/\/$/, ''))
     document.title = pathname === '/' || !label
       ? `${siteConfig.name.display}’s Desk · AI & Law`
       : `${siteConfig.name.display} · ${t(label.labelKey)}`
